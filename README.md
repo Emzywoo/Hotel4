@@ -1,5 +1,30 @@
-# Bonhill Blu Hotel website concept
+# Bonhill Blu Hotel website proposal
 
-An independent website concept for Bonhill Blu Hotel in Asaba, Delta State.
+An independent GLN Enterprise proposal for Bonhill Blu Hotel in Asaba. The site gives overnight guests, diners and small groups separate ways to enquire.
 
-The project brief organises the site around Stay, Dine and Gather, with separate enquiry experiences for rooms and dining. Cobalt blue, soft sand and bright daylight photography define the visual direction.
+## Run locally
+
+Requires Node.js 22 or later.
+
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm run lint`, `npm run build` and `npm run typecheck` to verify production readiness. Vercel can use its Next.js preset. The proposal uses noindex metadata.
+
+## Property research and photos
+
+[Google Maps](https://www.google.com/maps?cid=8771928769547864232) supplies the property pin and the published telephone number, **+234 905 012 0121**. Maps lists **6 Enotel Street**. [Hotels.ng](https://hotels.ng/hotel/1470826-bonhill-blu-hotel) gives **8 Enotel Street** and lists a restaurant, bar, swimming pool and small event centre. The proposal uses Enotel Street without a street number and links to the Maps pin. Confirm the entrance with reception before publishing a street number.
+
+The gallery links to the public property listing for actual photos. The six images hosted in this repository are original generated concepts and are labelled as illustrative. Confirm photography rights and obtain approval before adding property photos. Room names, room occupancies and booking rates in this demo are illustrative. Hotel management can supply current inventory, rates, dining menus, opening hours and capacity information.
+
+## Enquiries and checkout
+
+The dining and gathering forms build local, copyable enquiries with a preferred date, time and party size. The contact page also prepares room enquiries. The forms create drafts for the visitor to copy.
+
+The booking demo estimates a total from dates, room selection and room count. Card and bank transfer simulations produce a sample receipt with a download button. Guest fields remain in the current tab. The walkthrough makes no booking or charge.
+
+For optional hosted Paystack test checkout, set `PAYSTACK_TEST_SECRET_KEY` to a test secret. Use `BOOKING_DEMO_ORIGIN` to set a custom or local site origin. Vercel deployments can use their generated origin. The server validates the selection, computes the amount in kobo, and verifies the Paystack test result. It uses a sample email for the provider and rejects live keys.
+
+A live release requires approved inventory and rates, a booking backend, an authorised merchant account, verified payment webhooks, and the hotel's reservation and refund policies.

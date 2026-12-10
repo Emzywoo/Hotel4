@@ -1,0 +1,31 @@
+import type { Metadata } from "next";
+import "@fontsource/young-serif/latin-400.css";
+import "@fontsource-variable/manrope";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
+import "./globals.css";
+import "./booking.css";
+
+const host = process.env.VERCEL_URL;
+
+export const metadata: Metadata = {
+  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+  title: { default: "Bonhill Blu Hotel, Asaba | Independent Website Proposal", template: "%s | Bonhill Blu Hotel" },
+  description: "An independent website proposal for Bonhill Blu Hotel in Asaba. Explore room concepts, dining and event enquiries, and a sample checkout.",
+  robots: { index: false, follow: false },
+  openGraph: { siteName: "Bonhill Blu Hotel, Asaba", description: "Independent website proposal", type: "website", locale: "en_NG" },
+  twitter: { card: "summary_large_image" },
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-NG">
+      <body>
+        <a href="#main" className="skip-link">Skip to content</a>
+        <SiteHeader />
+        <main id="main" tabIndex={-1}>{children}</main>
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}
