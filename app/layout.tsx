@@ -6,14 +6,20 @@ import { SiteFooter } from "@/components/site-footer";
 import "./globals.css";
 import "./booking.css";
 
-const host = process.env.VERCEL_URL;
+const siteUrl = "https://hotel4-qwma.vercel.app";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: { default: "Bonhill Blu Hotel, Asaba | Independent Website Proposal", template: "%s | Bonhill Blu Hotel" },
   description: "An independent website proposal for Bonhill Blu Hotel in Asaba. Explore room concepts, dining and event enquiries, and a sample checkout.",
   robots: { index: false, follow: false },
-  openGraph: { siteName: "Bonhill Blu Hotel, Asaba", description: "Independent website proposal", type: "website", locale: "en_NG" },
+  openGraph: {
+    title: "Bonhill Blu Hotel, Asaba",
+    siteName: "Bonhill Blu Hotel, Asaba",
+    description: "Explore the rooms, dining and gathering experiences in this independent website proposal.",
+    type: "website",
+    locale: "en_NG",
+  },
   twitter: { card: "summary_large_image" },
 };
 
