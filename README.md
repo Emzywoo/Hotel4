@@ -28,3 +28,9 @@ The booking demo estimates a total from dates, room selection and room count. Ca
 For optional hosted Paystack test checkout, set `PAYSTACK_TEST_SECRET_KEY` to a test secret. Use `BOOKING_DEMO_ORIGIN` to set a custom or local site origin. Vercel deployments can use their generated origin. The server validates the selection, computes the amount in kobo, and verifies the Paystack test result. It uses a sample email for the provider and rejects live keys.
 
 A live release requires approved inventory and rates, a booking backend, an authorised merchant account, verified payment webhooks, and the hotel's reservation and refund policies.
+
+## Additional hotel proposals
+
+Use routes under `app/(proposals)/demos/<hotel-slug>` for additional sites in this repository. The Bonhill Blu site lives in its own route group and keeps its root URL, metadata and booking routes. The Lone Palm concept is available at `/demos/lone-palm` on deployments that include this branch.
+
+[Lone Palm's Hotels.ng listing](https://hotels.ng/hotel/83594-lone-palm-hotel-delta) supplies the address. [AfricaBZ](https://ng.africabz.com/delta/lone-palm-hotel-67136) and [AfricaBizInfo](https://www.africabizinfo.com/NG/lone-palm-hotel_2p-0806-248-8166) list the same phone number. Confirm the number with reception before commercial outreach. The labelled [illustrative room photo](https://images.unsplash.com/photo-1611892440504-42a792e24d32) is supplied under the [Unsplash License](https://unsplash.com/license).
