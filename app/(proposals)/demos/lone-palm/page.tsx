@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, MapPin, Phone } from "lucide-react";
 import styles from "./page.module.css";
+import { StayEnquiry } from "./stay-enquiry";
 
+const origin = "https://hotel4-qwma.vercel.app";
+const demoUrl = origin + "/demos/lone-palm";
+const shareImage = origin + "/demos/lone-palm/share.jpg";
 const directions = "https://www.google.com/maps/search/?api=1&query=Lone+Palm+Hotel+Asaba";
 const listing = "https://hotels.ng/hotel/83594-lone-palm-hotel-delta";
 
@@ -13,9 +17,12 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Lone Palm Hotel, Asaba",
     description: "An independent website proposal by GLN Enterprise.",
+    url: demoUrl,
+    images: [{ url: shareImage, width: 1200, height: 630, alt: "Lone Palm Hotel, Asaba. Independent website proposal." }],
     type: "website",
     locale: "en_NG",
   },
+  twitter: { card: "summary_large_image", images: [shareImage] },
 };
 
 export default function LonePalmDemo() {
@@ -25,17 +32,17 @@ export default function LonePalmDemo() {
       <header className={styles.header}>
         <a className={styles.wordmark} href="#top">Lone Palm<span>Hotel · Asaba</span></a>
         <nav aria-label="Main navigation">
-          <a href="#stay">Stay</a>
+          <a href="#stay">Enquire</a>
           <a href="#visit">Find us <ArrowUpRight size={15} aria-hidden="true" /></a>
         </nav>
       </header>
 
-      <main id="content">
+      <main id="content" tabIndex={-1}>
         <section className={styles.hero} id="top" aria-labelledby="title">
           <div className={styles.heroContent}>
             <p className={styles.kicker}>Asaba · Delta State</p>
             <h1 id="title">Lone<br />Palm<span className={styles.period}>.</span></h1>
-            <a className={styles.jump} href="#stay">Explore the stay <ArrowDown size={17} aria-hidden="true" /></a>
+            <a className={styles.jump} href="#stay">Plan a stay <ArrowDown size={17} aria-hidden="true" /></a>
           </div>
           <figure className={styles.photo}>
             <Image src="/demos/lone-palm/room-concept.webp" alt="Illustrative guest room with a bed and a warm, softly lit seating area" fill sizes="(max-width: 720px) 100vw, 58vw" preload />
@@ -44,12 +51,13 @@ export default function LonePalmDemo() {
         </section>
 
         <section className={styles.stay} id="stay" aria-labelledby="stay-title">
-          <p className={styles.kicker}>Accommodation</p>
-          <h2 id="stay-title">Plan your stay.</h2>
-          <div>
-            <p>Travelling to Asaba? Contact reception for current room options, availability and rates.</p>
-            <a className={styles.action} href="tel:+2348062488166"><Phone size={17} aria-hidden="true" /> Call the listed number</a>
+          <div className={styles.stayIntro}>
+            <p className={styles.kicker}>Room enquiries</p>
+            <h2 id="stay-title">Plan your stay.</h2>
+            <p>Share your travel dates with reception to ask about available rooms and current rates.</p>
+            <a className={styles.action} href="tel:+2348062488166"><Phone size={17} aria-hidden="true" /> 0806 248 8166</a>
           </div>
+          <StayEnquiry />
         </section>
 
         <section className={styles.visit} id="visit" aria-labelledby="visit-title">

@@ -64,3 +64,42 @@
   .photo { min-height: clamp(16rem, 75vw, 31rem); }
   .footer { flex-wrap: wrap; }
 }
+
+.stay { align-items: start; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+.stayIntro h2 { margin: .35rem 0 1.15rem; }
+.form { display: grid; gap: .95rem; padding: clamp(1.15rem, 3.3vw, 2.4rem); background: #f7f3e8; border: 1px solid #222c262f; }
+.fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .85fr); gap: .75rem; }
+.form label { display: grid; gap: .35rem; min-width: 0; font-size: .79rem; font-weight: 800; }
+.form input, .form select, .form textarea { width: 100%; min-width: 0; min-height: 2.85rem; padding: .6rem; color: var(--forest); background: #fffcf3; border: 1px solid #222c2663; border-radius: 0; font: 600 1rem/1.3 "Manrope Variable", sans-serif; }
+.form textarea { resize: vertical; }
+.formButton { display: inline-flex; align-items: center; justify-content: center; gap: .65rem; justify-self: start; border: 1px solid var(--forest); background: var(--forest); color: var(--field); padding: .7rem 1rem; min-height: 2.85rem; cursor: pointer; font: 800 .85rem/1.3 "Manrope Variable", sans-serif; }
+.formButton:hover:not(:disabled) { background: var(--rust); border-color: var(--rust); }
+.formButton:disabled { opacity: .6; cursor: default; }
+.formHint, .error { font-size: .77rem; }
+.error { color: var(--rust); font-weight: 800; }
+.form :focus-visible { outline: 2px solid var(--rust); outline-offset: 3px; }
+
+@keyframes rise {
+  from { opacity: .2; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes settle {
+  from { transform: scale(1.055); }
+  to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .heroContent > * { animation: rise .65s cubic-bezier(.22, 1, .36, 1) both; }
+  .heroContent > :nth-child(2) { animation-delay: .08s; }
+  .heroContent > :nth-child(3) { animation-delay: .15s; }
+  .photo img { animation: settle 1.15s cubic-bezier(.22, 1, .36, 1) both; }
+}
+
+@media (max-width: 850px) {
+  .fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 720px) {
+  .stay { grid-template-columns: minmax(0, 1fr); }
+}
